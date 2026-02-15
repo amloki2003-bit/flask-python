@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    {% block content %}
+<h2>Edit Student</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.name.label }} <br>
+        {{ form.name() }}
+    </p>
+    <p>
+        {{ form.course.label }} <br>
+        {{ form.course() }}
+    </p>
+    <p>{{ form.submit() }}</p>
+</form>
+
+<a href="{{ url_for('index') }}">Back</a>
+{% endblock %}
+
+</body>
+</html>
